@@ -1,4 +1,4 @@
-/* Conteúdo canônico fornecido no briefing v2. Campos sem texto comprovadamente canônico ficam identificados como pendentes. */
+/* Conteúdo canônico organizado conforme briefing. Fragmentos ausentes permanecem pendentes, sem invenção. */
 window.AETHRION_DATA = {
   book: {
     title: "Cinzas do Passado, a Semente de um Novo Império",
@@ -8,45 +8,37 @@ window.AETHRION_DATA = {
     excerpt: null
   },
   lore: [
-    { title: "Arkhavel", text: "Quando Arkhavel caiu, o mundo aprendeu a temer a magia." },
-    { title: "Mortis Aurea", text: "Um império feito de gente que não tinha para onde ir." },
-    { title: "Valthera", text: "Althea, princesa de um reino em ruínas, descobre que governar é escolher, todos os dias, quem vai odiá-la." },
-    { title: "O Norte", text: "Muito ao Norte, Lord Valerius Noxus constrói sua própria unificação — com pactos, com memória e com uma paciência que não perdoa." },
-    { title: "Os Corvos — Dourados e Negros", text: null, pending: "Descrição canônica completa ainda não fornecida no briefing." },
-    { title: "Povos Antigos — Altos Elfos e Elfos Negros", text: null, pending: "Descrição canônica ainda não fornecida no briefing." },
-    { title: "O Coração de Pedra", text: "As pedras guardam aquilo que os homens tentam esquecer." },
-    { title: "Luminar / Eryndor", text: null, pending: "Descrição canônica ainda não fornecida no briefing." },
-    { title: "Nihil", text: "Aquilo que foi deixado para trás." }
+    {title:"Arkhavel",text:"Quando Arkhavel caiu, o mundo aprendeu a temer a magia."},
+    {title:"Mortis Aurea",text:"Um império feito de gente que não tinha para onde ir."},
+    {title:"Valthera",text:"Althea, princesa de um reino em ruínas, descobre que governar é escolher, todos os dias, quem vai odiá-la."},
+    {title:"O Norte",text:"Muito ao Norte, Lord Valerius Noxus constrói sua própria unificação — com pactos, com memória e com uma paciência que não perdoa."},
+    {title:"Os Corvos — Dourados e Negros",text:null,pending:"Trecho canônico completo não transcrito no briefing."},
+    {title:"Povos Antigos — Altos Elfos e Elfos Negros",text:null,pending:"Trecho canônico completo não transcrito no briefing."},
+    {title:"O Coração de Pedra",text:"As pedras guardam aquilo que os homens tentam esquecer."},
+    {title:"Luminar / Eryndor",text:null,pending:"Trecho canônico completo não transcrito no briefing."},
+    {title:"Nihil",text:"Aquilo que foi deixado para trás."}
   ],
   characters: [
-    { name: "Kai Mortis", epithet: "Pendente de confirmação", quote: "Eu não construí nada para mim. Quem construiu alguma coisa para mim foi o próprio povo." },
-    { name: "Althea Valtheris", epithet: "Pendente de confirmação", quote: "Eu fiquei porque decidi." },
-    { name: "Valerius Noxus", epithet: "Pendente de confirmação", quote: "Não pretendo ser lembrado como o homem que veio depois de Kai." },
-    { name: "Aldren Lathar", epithet: "Pendente de confirmação", quote: null },
-    { name: "Ludwig Lathar", epithet: "Pendente de confirmação", quote: null },
-    { name: "Maerwen", epithet: "A velha costureira", quote: "Uma casa precisa de raízes fortes para não cair quando vier a tempestade." },
-    { name: "Elyra Valemyr", epithet: "Pendente de confirmação", quote: null },
-    { name: "Nythera Nocthar", epithet: "Pendente de confirmação", quote: null },
-    { name: "Maeryn Brannor", epithet: "Pendente de confirmação", quote: null },
-    { name: "Mirialis Selevim", epithet: "Pendente de confirmação", quote: null },
-    { name: "Edran Vaust", epithet: "Pendente de confirmação", quote: null },
-    { name: "Nihil", epithet: "Pendente de confirmação", quote: "Aquilo que foi deixado para trás." }
+    {name:"Kai Mortis",epithet:null,quote:"Eu não construí nada para mim. Quem construiu alguma coisa para mim foi o próprio povo."},
+    {name:"Althea Valtheris",epithet:null,quote:"Eu fiquei porque decidi."},
+    {name:"Valerius Noxus",epithet:null,quote:"Não pretendo ser lembrado como o homem que veio depois de Kai."},
+    {name:"Aldren Lathar",epithet:null,quote:null},
+    {name:"Ludwig Lathar",epithet:null,quote:null},
+    {name:"Maerwen",epithet:"A velha costureira",quote:"Uma casa precisa de raízes fortes para não cair quando vier a tempestade."},
+    {name:"Elyra Valemyr",epithet:null,quote:null},
+    {name:"Nythera Nocthar",epithet:null,quote:null},
+    {name:"Maeryn Brannor",epithet:null,quote:null},
+    {name:"Mirialis Selevim",epithet:null,quote:null},
+    {name:"Edran Vaust",epithet:null,quote:null},
+    {name:"Nihil",epithet:null,quote:"Aquilo que foi deixado para trás."}
   ],
   songs: [
-    { title: "Cântico Popular da Fundação", excerpt: "Antes do ouro, houve barro…\nBate o ferro, ergue o muro…\nDa sombra nasce o Império, do suor nasce a nação.", source: "Cântico Popular da Fundação — letra completa pendente de transcrição canônica." },
-    { title: "Hino Militar Imperial", excerpt: "Pelo negro da noite marchamos…\nImperador! Imperador!\nTeu comando é lei e destino!", source: "Hino Militar Imperial — letra completa pendente de transcrição canônica." },
-    { title: "Hino Imperial de Mortis Aurea", excerpt: "Das pedras nuas erguemos destino…\nGlória à terra que nos sustenta…", source: "Hino Imperial de Mortis Aurea — letra completa pendente de transcrição canônica." },
-    { title: "A Canção do Negro e do Dourado", excerpt: "Kai, filho de nada, construtor de tudo…", source: "Canção dos trovadores — letra completa pendente de transcrição canônica." },
-    { title: "Canção de Althea", excerpt: "Vendida por promessas que não pedi…", source: "Canção de Althea — letra completa pendente de transcrição canônica." }
+    {title:"Cântico Popular da Fundação",excerpt:"Antes do ouro, houve barro…\\nBate o ferro, ergue o muro…\\nDa sombra nasce o Império, do suor nasce a nação.",source:"Fragmentos do briefing; letra integral pendente de transcrição do livro."},
+    {title:"Hino Militar Imperial",excerpt:"Pelo negro da noite marchamos…\\nImperador! Imperador!\\nTeu comando é lei e destino!",source:"Fragmentos do briefing; letra integral pendente de transcrição do livro."},
+    {title:"Hino Imperial de Mortis Aurea",excerpt:"Das pedras nuas erguemos destino…\\nGlória à terra que nos sustenta…",source:"Fragmentos do briefing; letra integral pendente de transcrição do livro."},
+    {title:"A Canção do Negro e do Dourado",excerpt:"Kai, filho de nada, construtor de tudo…",source:"Fragmento do briefing; letra integral pendente de transcrição do livro."},
+    {title:"Canção de Althea",excerpt:"Vendida por promessas que não pedi…",source:"Fragmento do briefing; letra integral pendente de transcrição do livro."}
   ],
-  anchors: [
-    "Ex Tenebris, Aeternitas.",
-    "Ex Tenebris, Imperium.",
-    "As pedras guardam aquilo que os homens tentam esquecer.",
-    "Temem quando precisam temer. Mas confiam quando precisam confiar.",
-    "Poder sem propósito vira teatro. E teatro costuma acabar quando o público passa fome.",
-    "O sangue de todos era vermelho na ponta de sua lâmina.",
-    "Eu não pedi Valthera. Pedi você. O resto veio junto porque não havia como separar.",
-    "Os portões fecham ao meio-dia. Para todos."
-  ]
+  anchors:["Ex Tenebris, Aeternitas.","Ex Tenebris, Imperium.","As pedras guardam aquilo que os homens tentam esquecer.","Temem quando precisam temer. Mas confiam quando precisam confiar.","Poder sem propósito vira teatro. E teatro costuma acabar quando o público passa fome.","O sangue de todos era vermelho na ponta de sua lâmina.","Eu não pedi Valthera. Pedi você. O resto veio junto porque não havia como separar.","Os portões fecham ao meio-dia. Para todos."],
+  symbol:{field:"Negro",ouroboros:"Dourado — continuidade",tree:"Prateada — raízes profundas e galhos despidos, o povo",crown:"Pequena coroa dourada — o peso que se divide",inscription:"MORTIS AUREA / EX TENEBRIS, AETERNITAS",creator:"Maerwen, a velha costureira"}
 };
