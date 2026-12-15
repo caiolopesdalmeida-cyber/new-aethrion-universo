@@ -1,56 +1,72 @@
 (() => {
-  const limiar = document.getElementById('limiar');
-  const selo = document.getElementById('faseSelo');
-  const palco = document.getElementById('palco');
-  const chegada = document.getElementById('faseChegada');
-  const flash = document.getElementById('flash');
-  const fases = [...document.querySelectorAll('.fase')];
-  let timeouts = [];
+  const gate = document.getElementById("limiar");
+  if (!gate) return;
+  const seal = document.getElementById("faseSelo");
+  const stage = document.getElementById("palco");
+  const arrival = document.getElementById("faseChegada");
+  const flash = document.getElementById("flash");
+  const frames = [...document.querySelectorAll(".fase")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const forceGate = new URLSearchParams(location.search).has("limiar");
+  let timers = [];
+  let finished = false;
 
-  // já cruzou nesta sessão? pula direto
-  if (sessionStorage.getItem('aethrion-cruzou')) { finalizar(true); return; }
+  const enterContent = instant => {
+    if (finished) return;
+    finished = true;
+    timers.forEach(clearTimeout);
+    if (window.Coracao) Coracao.parar();
+    seal.hidden = true;
+    stage.hidden = true;
+    arrival.hidden = true;
+    document.body.classList.remove("portal-bloqueado");
+    gate.classList.add("cruzou");
+    document.getElementById("conteudo").classList.add("visivel");
+    sessionStorage.setItem("aethrion-cruzou", "1");
+    if (instant) gate.remove();
+    else window.setTimeout(() => gate.remove(), 1650);
+  };
 
-  document.getElementById('btnSelo').addEventListener('click', () => {
-    Coracao.iniciar();
-    selo.style.display = 'none';
-    palco.hidden = false;
-    rodar();
-  });
-  document.getElementById('btnPular').addEventListener('click', () => finalizar());
+  const showArrival = () => {
+    if (window.Coracao) Coracao.parar();
+    seal.hidden = true;
+    stage.hidden = true;
+    arrival.hidden = false;
+    document.getElementById("btnCruzar").addEventListener("click", async () => {
+      await Coracao.travessia();
+      enterContent(false);
+    }, { once: true });
+  };
 
-  function rodar() {
-    // [fase, duração, efeito extra]
-    const roteiro = [[0, 2600], [1, 2600, 'flash'], [2, 3200, 'flash'], [3, 3400, 'tremer']];
-    let t = 0;
-    roteiro.forEach(([i, dur, fx], idx) => {
-      timeouts.push(setTimeout(() => {
-        fases.forEach(f => f.classList.remove('ativa'));
-        fases[i].classList.add('ativa');
-        if (fx === 'flash') { flash.classList.remove('piscar'); void flash.offsetWidth; flash.classList.add('piscar'); }
-        if (fx === 'tremer') { palco.classList.add('tremer'); }
-        if (idx === roteiro.length - 1) timeouts.push(setTimeout(() => finalizar(), 1200));
-      }, t));
-      t += dur;
+  if ((sessionStorage.getItem("aethrion-cruzou") && !forceGate) || reduced && !forceGate) {
+    enterContent(true);
+    return;
+  }
+
+  document.body.classList.add("portal-bloqueado");
+  document.getElementById("btnPular").addEventListener("click", () => showArrival());
+  document.getElementById("btnSelo").addEventListener("click", async () => {
+    await Coracao.iniciar();
+    seal.hidden = true;
+    stage.hidden = false;
+    if (reduced) { showArrival(); return; }
+    const sequence = [2600, 2600, 3200, 3400];
+    let offset = 0;
+    sequence.forEach((duration, index) => {
+      timers.push(window.setTimeout(() => {
+        frames.forEach(frame => frame.classList.remove("ativa"));
+        frames[index].classList.add("ativa");
+        if (index === 1 || index === 2) {
+          flash.classList.remove("piscar");
+          void flash.offsetWidth;
+          flash.classList.add("piscar");
+        }
+        if (index === 3) stage.classList.add("tremer");
+      }, offset));
+      offset += duration;
     });
-  }
+    timers.push(window.setTimeout(showArrival, offset + 800));
+  }, { once: true });
 
-  function finalizar(instantaneo) {
-    timeouts.forEach(clearTimeout);
-    selo.style.display = 'none';
-    palco.hidden = true;
-    chegada.hidden = false;
-    document.getElementById('btnCruzar').addEventListener('click', cruzar, { once: true });
-    if (instantaneo) cruzar();
-  }
-
-  function cruzar() {
-    Coracao.travessia();
-    sessionStorage.setItem('aethrion-cruzou', '1');
-    document.body.style.overflow = '';
-    limiar.classList.add('cruzou');
-    document.getElementById('conteudo').classList.add('visivel');
-    setTimeout(() => limiar.remove(), 1800);
-  }
-
-  document.body.style.overflow = 'hidden'; // trava a rolagem até cruzar
+  if (forceGate) history.replaceState({}, "", "index.html");
 })();
