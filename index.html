@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aethrion — Crônicas do Negro e do Dourado</title>
+  <meta name="description" content="O portal para o universo de Crônicas do Negro e do Dourado, de Caio Almeida. Quando Arkhavel caiu, o mundo aprendeu a temer a magia.">
+  <meta property="og:title" content="Aethrion — Crônicas do Negro e do Dourado">
+  <meta property="og:description" content="Cruze o limiar. Entre no universo de Mortis Aurea.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/aethrion.css">
+</head>
+<body class="grao-global">
+
+<!-- ═══════════════ O LIMIAR (travessia) ═══════════════ -->
+<div id="limiar" aria-label="Portal de entrada">
+  <div class="limiar__grao"></div>
+
+  <!-- Fase 1: o selo a ser ativado -->
+  <div class="limiar__selo" id="faseSelo">
+    <svg class="selo" viewBox="0 0 120 120" aria-hidden="true">
+      <g fill="none" stroke="var(--ouro)" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="60" cy="60" r="46"/>
+        <path d="M60 78 V50"/>
+        <path d="M60 56 C54 50 50 48 46 42"/>
+        <path d="M60 56 C66 50 70 48 74 42"/>
+        <path d="M60 64 C56 60 53 58 51 55"/>
+        <path d="M60 64 C64 60 67 58 69 55"/>
+        <path d="M60 78 C54 84 50 87 46 93"/>
+        <path d="M60 78 C66 84 70 87 74 93"/>
+        <path d="M60 78 C58 86 57 91 56 97"/>
+        <path d="M60 78 C62 86 63 91 64 97"/>
+        <path d="M53 36 L55 29 L58 34 L60 26 L62 34 L65 29 L67 36"/>
+      </g>
+      <circle cx="60" cy="14" r="2.2" fill="var(--ouro)"/>
+    </svg>
+    <p class="selo__convite">O selo espera uma mão.</p>
+    <button id="btnSelo" class="btn-ouro">Tocar o Selo</button>
+    <button id="btnPular" class="selo__pular">Já conheço este caminho</button>
+  </div>
+
+  <!-- Fase 2: a travessia (as 4 imagens) -->
+  <div class="limiar__palco" id="palco" hidden>
+    <img class="fase" data-fase="1" src="assets/img/portal-1.png" alt="">
+    <img class="fase" data-fase="2" src="assets/img/portal-2.png" alt="">
+    <img class="fase" data-fase="3" src="assets/img/portal-3.png" alt="">
+    <img class="fase" data-fase="4" src="assets/img/portal-4.png" alt="">
+    <div class="palco__flash" id="flash"></div>
+    <div class="limiar__grao"></div>
+  </div>
+
+  <!-- Fase 3: chegada -->
+  <div class="limiar__chegada" id="faseChegada" hidden>
+    <p class="chegada__mundo">Aethrion</p>
+    <h1 class="chegada__titulo"><span class="t-negro">Crônicas do Negro</span> <span class="t-dourado">e do Dourado</span></h1>
+    <p class="chegada__lema">Quando Arkhavel caiu, o mundo aprendeu a temer a magia.</p>
+    <button id="btnCruzar" class="btn-ouro">Cruzar o limiar</button>
+  </div>
+</div>
+
+<!-- ═══════════════ O MUNDO ═══════════════ -->
+<header class="topo">
+  <a href="#capital" class="topo__marca">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#glifo-mini"/></svg>
+    Aethrion
+  </a>
+  <nav>
+    <a href="#trono">O Trono</a>
+    <a href="#coracao">O Coração</a>
+    <a href="#estandartes">Estandartes</a>
+    <a href="#cantos">Cânticos</a>
+    <a href="#porto">O Porto</a>
+  </nav>
+</header>
+
+<button id="btnSom" class="btn-som" aria-label="Ativar som ambiente" title="Som do Coração de Pedra">◈</button>
+
+<main id="conteudo">
+
+  <!-- CAPITAL -->
+  <section id="capital" class="capital">
+    <div class="capital__conteudo revelar">
+      <p class="eyebrow">O universo de Caio Almeida</p>
+      <h1>Um império erguido<br><em>das cinzas de um mundo.</em></h1>
+      <p class="capital__sub">Negro e dourado. Pedra e sangue. A história de Kai Mortis — o homem que não se curva à morte — e do império que nasceu quando ninguém mais acreditava em amanhecer.</p>
+      <div class="capital__acoes">
+        <a href="#trono" class="btn-ouro">Conhecer o Império</a>
+        <a href="#" class="btn-fantasma" id="link-amazon">Comprar Livro I</a>
+      </div>
+    </div>
+    <div class="capital__bandeira" aria-hidden="true"></div>
+  </section>
+
+  <!-- O TRONO -->
+  <section id="trono" class="secao">
+    <h2 class="secao__titulo revelar">O Trono</h2>
+    <p class="secao__intro revelar">As Crônicas. Duas coroas, um continente, uma guerra que ainda não ousou dizer seu nome.</p>
+
+    <div class="livros">
+      <article class="livro revelar">
+        <div class="livro__capa"><img src="assets/img/capa-1.jpg" alt="Capa de Crônicas do Negro e do Dourado I"></div>
+        <div class="livro__info">
+          <p class="livro__volume">Volume I · Publicado</p>
+          <h3>Cinzas do Passado,<br>a Semente de um Novo Império</h3>
+          <p class="livro__sinopse">Quando Arkhavel caiu, o mundo aprendeu a temer a magia. Kai sobreviveu ao colapso — e atravessou os séculos carregando o preço disso. Agora, nas terras queimadas onde a antiga cidade existiu, um homem sem sobrenome ergue casas com as próprias mãos e reúne aldeias esquecidas sob um único estandarte: o negro e o dourado. Não por um trono, mas porque não havia mais ninguém. Assim nasce Mortis Aurea, um império feito de gente que não tinha para onde ir.</p>
+          <div class="livro__acoes">
+            <a href="#" class="btn-ouro" id="link-amazon-2">Levar este mundo comigo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="livro livro--futuro revelar">
+        <div class="livro__capa"><img src="assets/img/capa-2.jpg" alt="Capa de Crônicas do Negro e do Dourado II"></div>
+        <div class="livro__info">
+          <p class="livro__volume">Volume II · Em construção</p>
+          <h3>O Peso da Eternidade,<br>a Coroa Entre Tempestades</h3>
+          <p class="livro__sinopse">A paz ainda permanece entre as fronteiras. Mas já não tem a mesma firmeza de antes. Enquanto o Norte reúne forças sob uma vontade própria, algo antigo desperta sob as pedras — e, muito ao sul, duas vozes aguardam sob a coroa.</p>
+          <p class="livro__aviso">Os portões fecham ao meio-dia. Para todos.</p>
+          <div class="livro__acoes">
+            <a href="#porto" class="btn-ouro">Aguardar às portas</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- O CORAÇÃO DE PEDRA -->
+  <section id="coracao" class="secao secao--pedra">
+    <h2 class="secao__titulo revelar">O Coração de Pedra</h2>
+    <p class="secao__intro revelar">As pedras guardam aquilo que os homens tentam esquecer.</p>
+    <div class="lore" id="lore"></div>
+  </section>
+
+  <!-- ESTANDARTES -->
+  <section id="estandartes" class="secao">
+    <h2 class="secao__titulo revelar">Os Estandartes</h2>
+    <p class="secao__intro revelar">Quem carrega o peso — e quem o deseja.</p>
+    <div class="personagens" id="personagens"></div>
+  </section>
+
+  <!-- CÂNTICOS -->
+  <section id="cantos" class="secao secao--pedra">
+    <h2 class="secao__titulo revelar">Os Cânticos</h2>
+    <div class="canto revelar">
+      <blockquote>
+        <p>"Das pedras nuas erguemos destino,<br>do pó fizemos muralha e lar.</p>
+        <p>Nenhuma coroa caiu do céu —<br>foi braço e suor que nos fez reinar.</p>
+        <p>Da sombra nasce o Império,<br>do suor nasce a nação."</p>
+      </blockquote>
+      <cite>— Hino Imperial de Mortis Aurea</cite>
+    </div>
+  </section>
+
+  <!-- O PORTO -->
+  <section id="porto" class="secao">
+    <h2 class="secao__titulo revelar">O Porto</h2>
+    <p class="secao__intro revelar">Há um preço para chegar tarde. Os Corvos recebem primeiro aquilo que não chega aos registros.</p>
+    <form id="form-corvos" class="corvos revelar" novalidate>
+      <input type="email" id="email-corvo" placeholder="Seu endereço — como um despacho ao palácio" required aria-label="Seu e-mail">
+      <button type="submit" class="btn-ouro">Juntar-me aos Corvos</button>
+      <p class="corvos__nota" id="corvos-msg" role="status"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <p class="rodape__lema">Mortis Aurea · Ex Tenebris, Aeternitas</p>
+  <p>© <span id="ano"></span> Caio Almeida — O Universo de Aethrion</p>
+  <a href="#" id="revisitar" class="rodape__link">Revisitar o limiar</a>
+</footer>
+
+<!-- glifo reutilizável -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="glifo-mini" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="60" cy="60" r="46"/>
+      <path d="M60 78 V50"/>
+      <path d="M60 56 C54 50 50 48 46 42"/><path d="M60 56 C66 50 70 48 74 42"/>
+      <path d="M60 78 C54 84 50 87 46 93"/><path d="M60 78 C66 84 70 87 74 93"/>
+      <path d="M53 36 L55 29 L58 34 L60 26 L62 34 L65 29 L67 36"/>
+    </g>
+  </symbol>
+</svg>
+
+<script src="js/audio.js"></script>
+<script src="js/portal.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
