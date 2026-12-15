@@ -97,7 +97,7 @@ section{width:min(calc(100% - var(--margem) - var(--margem)),var(--largura));mar
 .pagina{padding-top:78px}
 .pagina__hero{position:relative;isolation:isolate;min-height:clamp(330px,48vw,560px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(130px,18vw,210px);padding-bottom:clamp(42px,7vw,86px);border-bottom:1px solid var(--linha)}
 .pagina__hero:before{content:"";position:absolute;z-index:-1;inset:0 -8vw;background:radial-gradient(ellipse at 82% 58%,rgba(126,91,38,.16),transparent 44%),linear-gradient(180deg,transparent,rgba(7,8,11,.9))}
-.pagina__hero:after{content:"";position:absolute;z-index:-1;right:0;bottom:22%;width:clamp(100px,17vw,230px);aspect-ratio:1;border:1px solid rgba(201,162,75,.18);border-radius:50%;box-shadow:0 0 0 14px rgba(201,162,75,.025),0 0 0 30px rgba(201,162,75,.02);mask-image:linear-gradient(135deg,#000,transparent 78%)}
+.pagina__hero:after{content:"I";position:absolute;z-index:-1;right:4%;bottom:9%;color:rgba(201,162,75,.09);font:clamp(9rem,24vw,22rem)/.78 var(--marca);letter-spacing:-.08em;pointer-events:none;user-select:none}
 .pagina__hero .eyebrow{display:flex;align-items:center;gap:14px}
 .pagina__hero .eyebrow:before{content:"";width:32px;height:1px;background:var(--ouro)}
 .pagina__titulo{max-width:1000px;margin:0;color:var(--prata);font-size:clamp(2.7rem,7.8vw,7rem);font-weight:500;line-height:.98;letter-spacing:-.025em;overflow-wrap:anywhere}
@@ -195,7 +195,7 @@ section{width:min(calc(100% - var(--margem) - var(--margem)),var(--largura));mar
  .btn-ouro,.btn-fantasma{width:100%;min-height:50px;padding:13px 16px;font-size:.62rem;letter-spacing:.16em}
  .pagina{padding-top:66px}
  .pagina__hero{min-height:350px;padding-top:112px;padding-bottom:38px}
- .pagina__hero:after{right:3%;bottom:28%;width:105px}
+ .pagina__hero:after{right:0;bottom:7%;font-size:clamp(6rem,29vw,9rem);opacity:.8}
  .pagina__titulo{font-size:clamp(2.45rem,11vw,4.6rem);line-height:1.02;letter-spacing:-.025em}
  .pagina__sub{max-width:36ch;margin-top:16px;font-size:1.08rem}
  .pagina--trono .pagina__hero{min-height:300px}
