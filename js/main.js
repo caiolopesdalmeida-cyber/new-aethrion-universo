@@ -1,53 +1,93 @@
-/* ── DADOS DO MUNDO (cresce com a saga) ── */
-const LORE = [
-  ["Arkhavel", "Há doze séculos, um farol de magia onde cidades flutuavam entre nuvens — e a noite em que tudo caiu."],
-  ["Mortis Aurea", "Um império feito de gente que não tinha para onde ir. Negro e ouro, raízes e eternidade."],
-  ["Valthera", "Um reino em ruínas que aprendeu que reconstruir não é devolver o passado — é escolher o futuro."],
-  ["O Norte", "Casas independentes sob a sombra de uma ambição. A paz ainda permanece. Já não tem a mesma firmeza."],
-  ["Os Corvos", "Dourados: os olhos públicos do Império. Negros: as sombras sem rosto que servem apenas ao Trono."],
-  ["Povos Antigos", "Florestas e vales que observam os reinos humanos há séculos — e agora decidem seu próprio destino."],
-];
-const ESTARTES = [
-  ["Kai Mortis", "O Imperador do Negro e do Dourado. Aquele que não se curva à morte."],
-  ["Althea Valtheris", "A governante que não foi escolhida por conveniência — escolheu ficar."],
-  ["Valerius Noxus", "Não pretende ser lembrado como o homem que veio depois de Kai."],
-  ["Aldren Lathar", "Despertou um dragão que não precisa de asas para alcançá-lo."],
-  ["Elyra Valemyr", "A herdeira da Floresta, que escolhe seus próprios momentos."],
-  ["Nythera Nocthar", "Os Vales permitem desaparecer. Ela sabe o valor disso."],
-  ["Maeryn Brannor", "Não entrega a chave junto com a porta."],
-  ["Mirialis Selevim", "O mar também tem donos. Ela descobriu quais."],
-];
+(() => {
+  const data = window.AETHRION_DATA;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-document.getElementById('lore').innerHTML = LORE.map(([t, d]) =>
-  `<div class="lore__card revelar"><h3>${t}</h3><p>${d}</p></div>`).join('');
-document.getElementById('personagens').innerHTML = ESTARTES.map(([n, d]) =>
-  `<div class="personagem revelar"><h3>${n}</h3><p>"${d}"</p></div>`).join('');
+  const reveal = (root = document) => {
+    const nodes = root.querySelectorAll(".revelar");
+    if (reduced || !("IntersectionObserver" in window)) {
+      nodes.forEach(node => node.classList.add("visivel"));
+      return;
+    }
+    const io = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visivel");
+        io.unobserve(entry.target);
+      }
+    }), { threshold: 0.08 });
+    nodes.forEach(node => io.observe(node));
+  };
 
-/* ── revelação ao rolar ── */
-const io = new IntersectionObserver(es => es.forEach(e =>
-  e.isIntersecting && (e.target.classList.add('visivel'), io.unobserve(e.target))),
-  { threshold: .12 });
-document.querySelectorAll('.revelar').forEach(el => io.observe(el));
+  const renderCards = (selector, items, type) => {
+    const host = document.querySelector(selector);
+    if (!host) return;
+    host.innerHTML = items.map(item => {
+      const body = item.text || item.quote || item.pending || "Registro canônico aguardando conferência no manuscrito.";
+      const subtitle = item.epithet ? `<small>${item.epithet}</small>` : "";
+      return `<article class="${type}__card revelar"><h3>${item.title || item.name}</h3>${subtitle}<p>${body}</p></article>`;
+    }).join("");
+    reveal(host);
+  };
 
-/* ── botão de som ── */
-const btnSom = document.getElementById('btnSom');
-btnSom.addEventListener('click', () => btnSom.classList.toggle('ativo', Coracao.alternar()));
+  renderCards("[data-lore]", data.lore, "lore");
+  renderCards("[data-characters]", data.characters, "personagem");
 
-/* ── Corvos (placeholder — plugar endpoint do Kit aqui) ── */
-document.getElementById('form-corvos').addEventListener('submit', e => {
-  e.preventDefault();
-  const msg = document.getElementById('corvos-msg');
-  const email = document.getElementById('email-corvo').value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    msg.textContent = "Um despacho precisa de um endereço que os Corvos reconheçam."; return;
+  const songHost = document.querySelector("[data-songs]");
+  if (songHost) {
+    songHost.innerHTML = data.songs.map((song, index) => `
+      <details class="canto revelar" ${index === 0 ? "open" : ""}>
+        <summary>${song.title}</summary>
+        <blockquote><p>${song.excerpt.replace(/\n/g, "<br>")}</p></blockquote>
+        <cite>— ${song.source}</cite>
+      </details>`).join("");
+    reveal(songHost);
   }
-  // Integração externa ainda não configurada: não simular inscrição concluída.
-  msg.textContent = "Seu endereço foi validado neste navegador, mas a lista dos Corvos ainda não está conectada. Nenhuma inscrição foi enviada.";
-  msg.classList.remove('ok');
-});
 
-/* ── extras ── */
-document.getElementById('ano').textContent = new Date().getFullYear();
-document.getElementById('revisitar').addEventListener('click', e => {
-  e.preventDefault(); sessionStorage.removeItem('aethrion-cruzou'); location.reload();
-});
+  // Menu móvel acessível, sem dependências.
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".topo__nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      nav.classList.toggle("aberto", !open);
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("aberto");
+      toggle.setAttribute("aria-expanded", "false");
+    }));
+  }
+
+  const btnSom = document.getElementById("btnSom");
+  if (btnSom && window.Coracao) {
+    btnSom.addEventListener("click", async () => {
+      const active = await Coracao.alternar();
+      btnSom.classList.toggle("ativo", active);
+      btnSom.setAttribute("aria-pressed", String(active));
+      btnSom.setAttribute("aria-label", active ? "Desativar som ambiente" : "Ativar som ambiente");
+    });
+  }
+
+  const form = document.getElementById("form-corvos");
+  if (form) form.addEventListener("submit", event => {
+    event.preventDefault();
+    const email = document.getElementById("email-corvo").value.trim();
+    const msg = document.getElementById("corvos-msg");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      msg.textContent = "Um despacho precisa de um endereço que os Corvos reconheçam.";
+      msg.classList.remove("ok");
+      return;
+    }
+    msg.textContent = "O endereço foi validado neste navegador, mas o endpoint dos Corvos ainda não está conectado. Nenhum despacho foi enviado.";
+    msg.classList.remove("ok");
+  });
+
+  document.querySelectorAll("[data-ano]").forEach(node => node.textContent = new Date().getFullYear());
+  const revisit = document.querySelector("[data-revisitar]");
+  if (revisit) revisit.addEventListener("click", event => {
+    event.preventDefault();
+    sessionStorage.removeItem("aethrion-cruzou");
+    location.href = "index.html?limiar=1";
+  });
+
+  reveal();
+})();
