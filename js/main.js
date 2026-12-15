@@ -41,9 +41,9 @@ document.getElementById('form-corvos').addEventListener('submit', e => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     msg.textContent = "Um despacho precisa de um endereço que os Corvos reconheçam."; return;
   }
-  // TODO: fetch('SEU_ENDPOINT_KIT', { method:'POST', body: JSON.stringify({ email }) })
-  msg.textContent = "O corvo partiu. Aguarde às portas — o primeiro despacho chegará em breve.";
-  msg.classList.add('ok'); e.target.reset();
+  // Integração externa ainda não configurada: não simular inscrição concluída.
+  msg.textContent = "Seu endereço foi validado neste navegador, mas a lista dos Corvos ainda não está conectada. Nenhuma inscrição foi enviada.";
+  msg.classList.remove('ok');
 });
 
 /* ── extras ── */
