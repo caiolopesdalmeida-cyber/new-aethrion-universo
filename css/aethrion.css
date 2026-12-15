@@ -106,3 +106,71 @@ section{width:min(100% - 48px,1180px);margin-inline:auto;padding:clamp(64px,9vw,
 @media(max-width:900px){.topo{padding-inline:22px}.menu-toggle{display:block}.topo__nav{position:absolute;top:100%;right:16px;display:none;min-width:220px;padding:18px;background:rgba(15,17,22,.98);border:1px solid #343944;flex-direction:column;align-items:flex-start;gap:16px}.topo__nav.aberto{display:flex}.lore,.personagens{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){body{font-size:1rem}.topo__marca{font-size:.72rem}.capital{min-height:82svh;padding-top:110px}.capital__bandeira{width:75%;right:-25%;opacity:.18}.capital__acoes{align-items:stretch;flex-direction:column;max-width:340px}.btn-ouro,.btn-fantasma{width:100%;padding-inline:15px;font-size:.67rem;letter-spacing:.15em}.livro-detalhe{grid-template-columns:1fr}.livro-detalhe__capa{max-width:min(78vw,340px)}.lore,.personagens{grid-template-columns:1fr}.corvos{grid-template-columns:1fr}.corvos label,.corvos__nota{grid-column:auto}.pagina__hero{padding-top:116px}.chegada__lema{max-width:34ch}.fase{object-fit:contain; -webkit-mask-image:radial-gradient(ellipse at center,#000 36%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 36%,transparent 78%)}.btn-som{right:14px;bottom:14px;width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.revelar{opacity:1;transform:none}}
+
+
+/* Responsividade transversal e correções de overflow */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+main,header,footer,section,nav,article,div{min-width:0}
+section{width:min(calc(100% - 2.5rem),1180px)}
+.capital{min-height:100svh;padding-block:clamp(112px,16vh,180px) 72px}
+.capital h1,.pagina__titulo,.chegada__titulo{max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.capital__sub,.pagina__sub,.sinopse-completa,.trecho__nota,.nota-canonica{max-width:68ch}
+.pagina__hero{padding-top:clamp(112px,17vh,178px)}
+.livro-detalhe{grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr)}
+.livro-detalhe__capa{width:min(100%,420px)}
+.fase{object-fit:contain;object-position:center;max-width:100%;max-height:100%;-webkit-mask-image:radial-gradient(ellipse at center,#000 46%,rgba(0,0,0,.98) 57%,transparent 82%);mask-image:radial-gradient(ellipse at center,#000 46%,rgba(0,0,0,.98) 57%,transparent 82%);mix-blend-mode:screen}
+.limiar__palco{display:grid;place-items:center}
+.topo{padding-inline:clamp(16px,4vw,58px)}
+.topo__nav a{white-space:nowrap}
+.menu-toggle{font-size:1.25rem;line-height:1}
+.btn-ouro,.btn-fantasma{max-width:100%;white-space:normal}
+.lore,.personagens{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.lore__card,.personagem__card{overflow-wrap:anywhere}
+.corvos{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:1080px){
+ .topo{gap:14px}.topo__nav{gap:clamp(8px,1.3vw,16px)}
+ .topo__nav a{font-size:.56rem;letter-spacing:.09em}
+ .menu-toggle{display:block;flex:0 0 44px}
+ .topo__nav{position:absolute;top:calc(100% - 2px);right:clamp(12px,3vw,28px);display:none;min-width:min(270px,calc(100vw - 24px));max-height:calc(100svh - 90px);overflow:auto;padding:20px;background:rgba(15,17,22,.98);border:1px solid #343944;flex-direction:column;align-items:stretch;gap:0}
+ .topo__nav.aberto{display:flex}.topo__nav a{padding:12px 4px;font-size:.68rem;border-bottom:1px solid rgba(196,200,208,.1)}
+}
+@media(max-width:760px){
+ section{width:min(calc(100% - 2rem),1180px);padding-block:clamp(48px,9vw,76px)}
+ .capital{min-height:88svh;padding-top:120px}
+ .capital__conteudo{max-width:100%}.capital h1{font-size:clamp(2rem,9vw,3.6rem)}
+ .capital__bandeira{width:82%;right:-35%;opacity:.13}
+ .livro-detalhe{grid-template-columns:minmax(0,1fr);gap:34px}
+ .livro-detalhe__capa{max-width:min(74vw,360px)}.livro-detalhe__texto{align-items:stretch}
+ .lore,.personagens{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pagina__titulo{font-size:clamp(2rem,8.5vw,3.5rem)}
+ .secao--pedra{padding-inline:1rem}
+}
+@media(max-width:520px){
+ body{font-size:1rem;line-height:1.65}.topo{padding:12px 14px}
+ .topo__marca{font-size:.68rem;letter-spacing:.22em}.topo__marca svg{width:23px;height:23px}
+ .capital{min-height:82svh;padding-top:106px;padding-bottom:44px}
+ .capital h1{font-size:clamp(1.8rem,9vw,2.65rem);letter-spacing:.015em}
+ .capital__sub{font-size:1.02rem;margin-block:18px 26px}
+ .capital__acoes{flex-direction:column;align-items:stretch;max-width:100%}
+ .btn-ouro,.btn-fantasma{width:100%;font-size:.62rem;letter-spacing:.12em;padding:12px 14px}
+ .pagina__hero{padding-top:108px;padding-bottom:28px}
+ .pagina__titulo{font-size:clamp(1.75rem,8.8vw,2.7rem);letter-spacing:.015em}
+ .pagina__sub{font-size:1.05rem}
+ .lore,.personagens{grid-template-columns:minmax(0,1fr);gap:14px}
+ .lore__card,.personagem__card{padding:18px 16px}
+ .sinopse-completa{font-size:1.08rem;line-height:1.78;overflow-wrap:anywhere}
+ .corvos{grid-template-columns:minmax(0,1fr)}.corvos label,.corvos__nota{grid-column:auto}.corvos button{width:100%}
+ .chegada__titulo{font-size:clamp(1.35rem,7vw,2rem);letter-spacing:.025em}
+ .chegada__mundo{letter-spacing:.3em}.chegada__lema{font-size:1rem;max-width:30ch}
+ #limiar{padding:18px}
+ .fase{-webkit-mask-image:radial-gradient(ellipse at center,#000 40%,rgba(0,0,0,.98) 58%,transparent 84%);mask-image:radial-gradient(ellipse at center,#000 40%,rgba(0,0,0,.98) 58%,transparent 84%)}
+ .limiar__palco.tremer{animation:tremer .35s ease-in-out 1}
+ .btn-som{right:12px;bottom:12px;width:42px;height:42px}
+ .rodape{padding:42px 18px 70px}.rodape__lema{font-size:.58rem;letter-spacing:.15em}
+}
+@media(max-width:360px){
+ section{width:calc(100% - 28px)}.topo__marca{letter-spacing:.14em}
+ .capital h1{font-size:1.72rem}.pagina__titulo{font-size:1.65rem}.chegada__titulo{font-size:1.22rem}
+}
+@media(prefers-reduced-motion:reduce){.fase,.limiar__palco.tremer{animation:none!important}}
